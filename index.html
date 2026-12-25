@@ -1,308 +1,218 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-IN" class="no-js">
 <head>
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Tanmay Tambi | Portfolio</title>
-   <script src="https://cdn.tailwindcss.com"></script>
-   <script src="https://unpkg.com/lucide@latest"></script>
-   <style>
-       html { scroll-behavior: smooth; }
-       @keyframes fade-in {
-           from { opacity: 0; transform: translateY(30px); }
-           to { opacity: 1; transform: translateY(0); }
-       }
-       .animate-fade-in { animation: fade-in 1s ease-out; }
-       .nav-glass { background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
-   </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tanmay Tambi | Founder of Dikra, student at IIM Bangalore</title>
+<meta name="description" content="Tanmay Tambi is an 18-year-old founder and business student in Bengaluru. He runs Dikra, a baked khakhra brand, and studies at IIM Bangalore and Mesa School of Business.">
+<link rel="canonical" href="https://tanmaytambi.in/">
+<meta name="author" content="Tanmay Tambi">
+<meta name="theme-color" content="#ffb60a">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Tanmay Tambi">
+<meta property="og:title" content="Tanmay Tambi | Founder of Dikra, student at IIM Bangalore">
+<meta property="og:description" content="Tanmay Tambi is an 18-year-old founder and business student in Bengaluru. He runs Dikra, a baked khakhra brand, and studies at IIM Bangalore and Mesa School of Business.">
+<meta property="og:url" content="https://tanmaytambi.in/">
+<meta property="og:image" content="https://tanmaytambi.in/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tanmay Tambi: I learn business by selling things">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Tanmay Tambi","url":"https://tanmaytambi.in/","image":"https://tanmaytambi.in/assets/img/share.jpg","email":"mailto:tanmaytambiji@gmail.com","jobTitle":"Founder, Dikra","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"affiliation":[{"@type":"CollegeOrUniversity","name":"IIM Bangalore"},{"@type":"EducationalOrganization","name":"Mesa School of Business"}],"alumniOf":{"@type":"School","name":"Delhi Public School, Bangalore North"},"sameAs":["https://www.linkedin.com/in/tanmay-tambi","https://github.com/tanmay-tambi"]}}
+</script>
+<script src="/js/site.js" defer></script>
 </head>
-<body class="bg-gradient-to-br from-blue-50 to-white min-h-screen text-gray-800">
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="me" href="/">Tanmay Tambi</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="/dikra/">Dikra</a></li>
+        <li><a href="#story">Story</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
 
-   <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 py-4">
-       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-           <div class="text-2xl font-bold text-blue-600">Tanmay Tambi</div>
-           <div class="hidden md:flex space-x-8">
-               <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium transition">Home</a>
-               <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium transition">About</a>
-               <a href="#projects" class="text-gray-700 hover:text-blue-600 font-medium transition">Experience</a>
-               <a href="#achievements" class="text-gray-700 hover:text-blue-600 font-medium transition">Achievements</a>
-               <a href="#resume" class="text-gray-700 hover:text-blue-600 font-medium transition">Resume</a>
-               <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium transition">Contact</a>
-           </div>
-           <button id="menu-toggle" class="md:hidden text-gray-700">
-               <i data-lucide="menu"></i>
-           </button>
-       </div>
-       <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200 shadow-xl">
-           <a href="#home" class="mobile-link block px-4 py-3 border-b">Home</a>
-           <a href="#about" class="mobile-link block px-4 py-3 border-b">About</a>
-           <a href="#projects" class="mobile-link block px-4 py-3 border-b">Experience</a>
-           <a href="#achievements" class="mobile-link block px-4 py-3 border-b">Achievements</a>
-           <a href="#resume" class="mobile-link block px-4 py-3 border-b">Resume</a>
-           <a href="#contact" class="mobile-link block px-4 py-3">Contact</a>
-       </div>
-   </nav>
-
-<section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
-    <div class="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-purple-600/10"></div>
-    <div class="text-center z-10 px-4">
-        <div class="w-44 h-44 mx-auto mb-8 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 p-1 shadow-2xl transition-transform hover:scale-105 duration-300">
-            <div class="w-full h-full rounded-full bg-gray-200 overflow-hidden border-4 border-white">
-                <img 
-                    src="https://i.ibb.co/Jj4Kz8Gb/ESL7066-Edited.jpg" 
-                    alt="Tanmay Tambi" 
-                    class="w-full h-full object-cover object-center"
-                >
-            </div>
-        </div>
-        
-        <h1 class="text-5xl md:text-7xl font-bold text-gray-800 mb-4 animate-fade-in">Tanmay Tambi</h1>
-        <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-            17 y/o Commerce Student & IPMAT 2026 Aspirant | Intern at Emertxe and YogiFi | Aspiring Entrepreneur
-        </p>
-        <a href="#about" class="inline-flex items-center px-8 py-4 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-all transform hover:scale-105 shadow-lg">
-            Discover My Journey <i data-lucide="chevron-down" class="ml-2 w-5 h-5 animate-bounce"></i>
-        </a>
+<section class="hero" data-hero>
+  <div class="wrap">
+    <h1 aria-label="Tanmay Tambi"><span aria-hidden="true">Tanmay</span><span aria-hidden="true">Tambi</span></h1>
+    <p class="say">I learn business by selling things.</p>
+    <div class="intro">
+      <p>I’m 18 and based in Bengaluru. I run Dikra, a brand of baked khakhra in a can. I study at IIM Bangalore and Mesa School of Business, and intern in the Founder’s Office at Integra Minds.</p>
+      <div class="actions"><a class="btn" href="/dikra/">See Dikra</a><a class="btn line" href="#contact">Get in touch</a></div>
     </div>
+    <picture><img src="/assets/img/tanmay-640.webp" srcset="/assets/img/tanmay-1110.webp 1110w, /assets/img/tanmay-640.webp 640w" sizes="(max-width:760px) 92vw, 560px" width="1110" height="1560" alt="Tanmay Tambi, smiling, in a black blazer and cream polo" fetchpriority="high"></picture>
+  </div>
 </section>
 
-   <section id="about" class="py-20 px-4">
-       <div class="max-w-4xl mx-auto">
-           <h2 class="text-4xl font-bold text-center text-gray-800 mb-12 italic">About Me</h2>
-           <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 border border-gray-100">
-               <p class="text-lg text-gray-700 leading-relaxed mb-6">
-                   Hi, I’m Tanmay Tambi, a 17-year-old student driven by entrepreneurship, AI, and execution. I started my journey during the COVID lockdown by building a virtual event venture, which sparked my interest in turning ideas into action.
-
-                   Since then, I’ve worked across growth marketing, strategy, and operations through internships at Emertxe, YogiFi, and Scholastic, where I executed digital campaigns, hyperlocal activations, and large-scale events. I actively engage in startup networking events and founder-led conferences, learning directly from builders in the ecosystem.
-
-                   I’m currently preparing for the IPMAT. Outside academics, I enjoy badminton, graphic design, and organizing entrepreneurial school events, including Shark Tank–style competitions.
-               </p>
-               
-               </p>
-           </div>
-       </div>
-   </section>
-
-   <section id="projects" class="py-20 px-4 bg-gray-50">
-    <div class="max-w-7xl mx-auto">
-        <h2 class="text-4xl font-bold text-center text-gray-800 mb-12 italic">Experience & Impact</h2>
-
-        <div class="mb-16 bg-gradient-to-br from-blue-600 to-purple-700 rounded-2xl shadow-2xl p-8 text-white relative overflow-hidden group">
-            <div class="absolute -right-10 -top-10 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
-            <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-                <div class="max-w-2xl">
-                    <span class="bg-white/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border border-white/30 mb-4 inline-block">Flagship Social Enterprise</span>
-                    <h3 class="text-3xl font-bold mb-4 italic italic">Binge Healthy</h3>
-                    <p class="text-blue-50 text-lg leading-relaxed mb-6">Co-led a high-growth social enterprise initiative. I managed the end-to-end supply chain, marketing, and on-ground sales operations, resulting in a record-breaking single-day revenue for our school program.</p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">#RevenueGrowth</span>
-                        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">#SupplyChain</span>
-                    </div>
-                </div>
-                <div class="bg-white text-blue-900 p-6 rounded-2xl text-center min-w-[180px] shadow-xl transform group-hover:scale-105 transition-all">
-                    <p class="text-xs font-bold uppercase text-blue-600 mb-1">Impact Result</p>
-                    <p class="text-3xl font-black">₹50,000</p>
-                    <p class="text-[10px] text-gray-500 mt-1 uppercase">Single Day Revenue</p>
-                </div>
-            </div>
-        </div>
-
-        <h3 class="text-2xl font-bold text-gray-800 mb-8 flex items-center italic">
-            <i data-lucide="briefcase" class="mr-3 text-blue-600"></i> Professional Internships
-        </h3>
-        <div class="grid md:grid-cols-3 gap-8 mb-16">
-            <div class="bg-white rounded-2xl shadow-md p-6 border-t-4 border-blue-600 hover:shadow-xl transition-all">
-                <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center mb-4"><i data-lucide="briefcase"></i></div>
-                <h4 class="text-xl font-bold text-gray-800 mb-2 italic">Internship at Emertxe</h4>
-                <p class="text-gray-600 text-sm mb-4">Led Telegram-based digital marketing initiatives to improve engagement and community interaction for tech-focused audiences.</p>
-                <div class="flex flex-wrap gap-2 text-[10px] font-bold text-gray-400">
-                    <span class="bg-gray-100 px-2 py-1 rounded uppercase">Content Strategy</span>
-                    <span class="bg-gray-100 px-2 py-1 rounded uppercase">SEO</span>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-md p-6 border-t-4 border-blue-600 hover:shadow-xl transition-all">
-                <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center mb-4"><i data-lucide="code"></i></div>
-                <h4 class="text-xl font-bold text-gray-800 mb-2 italic">Internship at YogiFi</h4>
-                <p class="text-gray-600 text-sm mb-4">Increased brand visibility by launching a hyperlocal marketing campaign targeting tea stalls, bridging traditional habits with wellness tech.</p>
-                <div class="flex flex-wrap gap-2 text-[10px] font-bold text-gray-400">
-                    <span class="bg-gray-100 px-2 py-1 rounded uppercase">Marketing Strategy</span>
-                    <span class="bg-gray-100 px-2 py-1 rounded uppercase">Hyperlocal Campaigns</span>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-md p-6 border-t-4 border-blue-600 hover:shadow-xl transition-all">
-                <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center mb-4"><i data-lucide="file-text"></i></div>
-                <h4 class="text-xl font-bold text-gray-800 mb-2 italic">Internship at Scholastic</h4>
-                <p class="text-gray-600 text-sm mb-4">Promoted the Scholastic Book Fair by managing marketing campaigns, on-ground execution, and overall event coordination.</p>
-                <div class="flex flex-wrap gap-2 text-[10px] font-bold text-gray-400">
-                    <span class="bg-gray-100 px-2 py-1 rounded uppercase">Event Management</span>
-                    <span class="bg-gray-100 px-2 py-1 rounded uppercase">Promotions</span>
-                </div>
-            </div>
-        </div>
-
-        <h3 class="text-2xl font-bold text-gray-800 mb-8 flex items-center italic">
-            <i data-lucide="award" class="mr-3 text-purple-600"></i> Startup Conferences & Leadership Exposure
-        </h3>
-        <div class="grid md:grid-cols-2 gap-8">
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 flex gap-4">
-                <div class="text-purple-600"><i data-lucide="trophy" class="w-8 h-8"></i></div>
-                <div>
-                    <h4 class="font-bold text-gray-800 italic">TechSparks 2024</h4>
-                    <p class="text-sm text-gray-600">
-                    Volunteered at <b>India’s leading startup conference</b>. Personally interacted with <b>Nithin Kamath (Zerodha)</b> and <b>Bhavish Aggarwal (Ola)</b> to understand the <b>mechanics of scaling billion-dollar ventures</b>.
-</p>
-                    <div class="mt-3 flex gap-2 text-[10px] font-bold text-purple-400 uppercase">
-                        <span>#FounderInteractions</span><span>#StartupEcosystem</span>
-                    </div>
-                </div>
-            </div>
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 flex gap-4">
-                <div class="text-purple-600"><i data-lucide="users" class="w-8 h-8"></i></div>
-                <div>
-                    <h4 class="font-bold text-gray-800 italic">Event Management Firm</h4>
-                    <p class="text-sm text-gray-600">Founded and managed a virtual event management venture during the lockdown, organizing digital events for diverse audiences.</p>
-                    <div class="mt-3 flex gap-2 text-[10px] font-bold text-purple-400 uppercase">
-                        <span>#Leadership</span><span>#Operations</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+<section class="shelf section" data-flavour="periperi" aria-labelledby="dikra-h">
+  <div class="wrap shelf-grid">
+    <div>
+      <h2 id="dikra-h">Dikra puts khakhra in a can.</h2>
+      <div class="copy">
+        <p class="lead">Khakhra is a thin, crisp Gujarati snack that most of India already knows. We bake it as bite-sized coins, with no maida and no palm oil, and pack it so you’d reach for it like any other packet of chips.</p>
+      </div>
+      <div class="actions"><a class="btn" href="/dikra/">Read the full story</a><a class="btn line" href="https://dikra.in">Shop at dikra.in</a></div>
     </div>
-   </section>
-
-   <section id="achievements" class="py-24 px-4 bg-gradient-to-r from-blue-600/5 to-purple-600/5 relative overflow-hidden">
-    <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl"></div>
-    
-    <div class="max-w-4xl mx-auto relative z-10">
-        <h2 class="text-4xl font-bold text-center text-gray-800 mb-16 italic">Key Achievements</h2>
-        
-        <div class="grid gap-6">
-            <div class="flex items-center bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm p-6 border border-blue-100 hover:shadow-md transition-all">
-                <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mr-6 shadow-lg shadow-blue-200">
-                    <i data-lucide="award" class="w-6 h-6 text-white"></i>
-                </div>
-                <p class="text-xl italic font-medium text-gray-700">Shark Tank Winner at DPS South – Business pitch winner</p>
-            </div>
-
-            <div class="flex items-center bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm p-6 border border-purple-100 hover:shadow-md transition-all">
-                <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mr-6 shadow-lg shadow-purple-200">
-                    <i data-lucide="users" class="w-6 h-6 text-white"></i>
-                </div>
-                <p class="text-xl italic font-medium text-gray-700">First-ever Shark Tank Organizer at DPS North</p>
-            </div>
-
-            <div class="flex items-center bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm p-6 border border-blue-100 hover:shadow-md transition-all">
-                <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-500 rounded-xl flex items-center justify-center mr-6 shadow-lg shadow-blue-200">
-                    <i data-lucide="graduation-cap" class="w-6 h-6 text-white"></i>
-                </div>
-                <p class="text-xl italic font-medium text-gray-700">Jr. CEO Certificate, Clever Harvey (conceptualised by alumni of Brown University)</p>
-            </div>
-        </div>
+    <div>
+      <div class="cans" role="group" aria-label="Pick a flavour">
+        <button type="button" data-flavour="cheese" data-name="Cheese" aria-pressed="false" aria-label="Cheese"><img src="/assets/img/tin-cheese-525.webp" width="525" height="983" alt="" loading="lazy" decoding="async"></button>
+        <button type="button" data-flavour="periperi" data-name="Peri Peri" aria-pressed="true" aria-label="Peri Peri"><img src="/assets/img/tin-periperi-475.webp" width="475" height="1016" alt="" loading="lazy" decoding="async"></button>
+        <button type="button" data-flavour="methi" data-name="Kasturi Methi" aria-pressed="false" aria-label="Kasturi Methi"><img src="/assets/img/tin-methi-457.webp" width="457" height="989" alt="" loading="lazy" decoding="async"></button>
+        <button type="button" data-flavour="thai" data-name="Thai Chilli" aria-pressed="false" aria-label="Thai Chilli"><img src="/assets/img/tin-thai-460.webp" width="460" height="992" alt="" loading="lazy" decoding="async"></button>
+      </div>
+      <p class="flavour-name"><span id="flavour" aria-live="polite">Peri Peri</span><span>Tap a can to change flavour</span></p>
     </div>
+  </div>
 </section>
 
-<div class="max-w-7xl mx-auto my-16 px-4">
-    <div class="flex flex-col md:flex-row gap-12 items-center">
-        
-        <div class="w-full md:w-1/2 max-w-[350px]">
-            <div class="relative pb-[177%] h-0 rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-black">
-                <iframe 
-                    class="absolute top-0 left-0 w-full h-full"
-                    src="https://www.youtube.com/embed/TaL91wjXVU0" 
-                    title="Nithin Kamath interaction" 
-                    frameborder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen>
-                </iframe>
-            </div>
-        </div>
-
-        <div class="w-full md:w-1/2 text-center md:text-left">
-            <span class="bg-blue-100 text-blue-700 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border border-blue-200">
-                Viral Impact
-            </span>
-            <h3 class="text-4xl md:text-5xl font-bold text-gray-800 mt-6 italic leading-tight">
-                Interaction with <br><span class="text-blue-600">Nithin Kamath</span>
-            </h3>
-            <p class="text-2xl font-bold text-blue-500 mt-4 italic">2.5 Million+ Views</p>
-            
-            <div class="mt-8 p-6 bg-gray-50 rounded-2xl border border-gray-100">
-                <p class="text-gray-600 italic leading-relaxed">
-                    "Discussing wealth generation and the mechanics of scaling billion-dollar ventures with the Zerodha founder."
-                </p>
-            </div>
-        </div>
-
+<section class="section">
+  <div class="wrap proof">
+    <figure><img src="/assets/img/pitch-80k-800.webp" srcset="/assets/img/pitch-80k-1400.webp 1400w, /assets/img/pitch-80k-800.webp 800w" sizes="(max-width:760px) 92vw, 56vw" width="1400" height="1750" alt="Tanmay on stage with a microphone, in front of a slide that reads ₹80,000 in sales at a single exhibition" loading=lazy decoding=async></figure>
+    <div class="copy">
+      <p class="big">Maja Ma came first and made <strong>₹2 lakh</strong> in two months. Then Dikra sold <strong>₹80,000</strong> at a single exhibition.</p>
+      <p>I look after brand, marketing, the website and finding customers. Right now that includes corporate partnerships, bulk orders, custom gifting and getting onto shop shelves.</p>
     </div>
-</div>
-
-<section id="resume" class="py-24 px-4 bg-white relative">
-    <div class="max-w-6xl mx-auto">
-        <div class="grid md:grid-cols-2 gap-12 items-start">
-            
-            <div class="bg-gray-50 p-8 md:p-10 rounded-3xl border border-gray-100 shadow-sm">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4 italic">Resume</h2>
-                <p class="text-gray-600 mb-8 text-lg">
-                    A comprehensive overview of my professional experience, academic background, and technical skills.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="https://drive.google.com/file/d/1S6MoGGzXLq57K-__g1yji1h94EsGUldJ/view?usp=sharing" 
-                       target="_blank" 
-                       class="inline-flex items-center px-6 py-3 bg-white border-2 border-blue-600 text-blue-600 rounded-full font-bold hover:bg-blue-50 transition-all shadow-sm">
-                        <i data-lucide="eye" class="mr-2 w-5 h-5"></i> View Resume
-                    </a>
-                    <a href="https://drive.google.com/uc?export=download&id=1S6MoGGzXLq57K-__g1yji1h94EsGUldJ" 
-   class="inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-full font-bold hover:bg-blue-700 hover:scale-105 transition-all shadow-lg">
-    <i data-lucide="download" class="mr-2 w-5 h-5"></i> Download
-</a>
-                    </a>
-                </div>
-            </div>
-
-            <div id="contact" class="p-2">
-                <h2 class="text-4xl font-bold text-gray-800 mb-8 italic">Let's Connect</h2>
-                <div class="space-y-4">
-                    <a href="mailto:tanmaytambiji@gmail.com" class="flex items-center p-4 bg-white rounded-2xl border border-gray-100 hover:border-blue-300 hover:shadow-md transition-all group">
-                        <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mr-4 group-hover:bg-blue-600 group-hover:text-white transition">
-                            <i data-lucide="mail"></i>
-                        </div>
-                        <div>
-                            <p class="text-xs text-gray-400 font-bold uppercase tracking-wider">Email Me</p>
-                            <span class="text-lg font-medium text-gray-700">tanmaytambiji@gmail.com</span>
-                        </div>
-                    </a>
-
-                    <a href="https://linkedin.com/in/tanmay-tambi" target="_blank" class="flex items-center p-4 bg-white rounded-2xl border border-gray-100 hover:border-blue-300 hover:shadow-md transition-all group">
-                        <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mr-4 group-hover:bg-blue-600 group-hover:text-white transition">
-                            <i data-lucide="linkedin"></i>
-                        </div>
-                        <div>
-                            <p class="text-xs text-gray-400 font-bold uppercase tracking-wider">LinkedIn</p>
-                            <span class="text-lg font-medium text-gray-700">Tanmay Tambi</span>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-        </div>
-    </div>
+  </div>
 </section>
 
-   <footer class="bg-gray-800 text-white py-8 text-center">
-       <p>© 2025 Tanmay Tambi. All rights reserved.</p>
-   </footer>
+<section class="story section" id="story">
+  <div class="wrap">
+    <div class="story-head">
+      <h2>Ten things I’ve tried so far</h2>
+      <p class="lead">Some were ventures, some were school projects, some were internships. Each one went into the can.</p>
+    </div>
+    <div class="fill">
+      <div><div class="can"></div></div>
+      <ol class="steps">
+      <li><p class="when">During lockdown</p><h3>A virtual events venture</h3><p>The first thing I ran. I organised online events while everyone was stuck at home, and found out I liked turning an idea into something people showed up for.</p></li>
+      <li><p class="when">2021</p><h3>Pitching “Groomers”</h3><p>A two-week Jr. CEO programme with Clever Harvey. I was the youngest in the cohort. The mentors liked the market survey and the numbers behind my pitch.</p></li>
+      <li><p class="when">2022</p><h3>First prize at Shark Tank, DPS South</h3><p>A friend and I went through four rounds: a quiz, an elevator pitch, a business presentation and a PR round. We finished first of 12 teams.</p></li>
+      <li><p class="when">Summer 2023</p><h3>First internship, at Emertxe</h3><p>I took on their Telegram marketing and learnt the basics of content, colour and keeping a community interested.</p></li>
+      <li><p class="when">2023</p><h3>₹50,000 in one day</h3><p>Binge Healthy was a school stall supporting projects by NIOS children. I made the logo and flyers, promoted it and sold on the day.</p></li>
+      <li><p class="when">Summer 2024</p><h3>Yoga tech meets tea stalls</h3><p>As a marketing intern at YogiFi, I planned a street-level campaign and then went out and ran it.</p></li>
+      <li><p class="when">September 2024</p><h3>A question for Nithin Kamath</h3><p>I was volunteering at TechSparks in Bengaluru and got hold of the microphone. <a href="#question">Here is what he told me</a>.</p></li>
+      <li><p class="when">2026</p><h3>Maja Ma</h3><p>My first food brand: baked khakhra sold as guilt-free snacking. It did ₹2 lakh in revenue within two months.</p><img src="/assets/img/majama-590.webp" srcset="/assets/img/majama-590.webp 590w" sizes="(max-width:760px) 70vw, 384px" width="590" height="740" alt="Tanmay handing over a Maja Ma leaflet and a box of khakhra" loading=lazy decoding=async></li>
+      <li><p class="when">2026</p><h3>Dikra</h3><p>What Maja Ma taught us, rebuilt around a can. It sold ₹80,000 at a single exhibition. <a href="/dikra/">Read how it came together</a>.</p></li>
+      <li><p class="when">Now</p><h3>Two campuses, one brand, one internship</h3><p>I study at IIM Bangalore and Mesa School of Business, run Dikra, and intern in the Founder’s Office at Integra Minds.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-   <script>
-       lucide.createIcons();
-       window.addEventListener('scroll', () => {
-           const nav = document.getElementById('navbar');
-           window.scrollY > 50 ? nav.classList.add('nav-glass') : nav.classList.remove('nav-glass');
-       });
-       const menuToggle = document.getElementById('menu-toggle');
-       const mobileMenu = document.getElementById('mobile-menu');
-       menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-   </script>
+<section class="section" id="work">
+  <div class="wrap">
+    <h2>Where I’ve worked</h2>
+    <div class="jobs">
+      <article class="job">
+        <div><h3>Integra Minds</h3><p class="role">Founder’s Office intern<br>Current</p></div>
+        <p>A Bengaluru company working across technology, training and hiring. I work on recruitment strategy: comparing sourcing channels, researching technology talent, studying enterprise clients and tightening how the hiring process runs.</p>
+        <p class="took"><b>What I’m learning</b> How a services business wins a client, then finds the people to deliver.</p>
+      </article>
+      <article class="job">
+        <div><h3>YogiFi</h3><p class="role">Marketing intern, Wellnesys Technologies<br>April to May 2024</p></div>
+        <p>I planned the Instagram story calendar and designed its graphics. I also came up with a QR-code campaign that put a yoga-tech brand in front of people at local tea stalls, and ran it on the ground.</p>
+        <p class="took"><b>What I learned</b> Go where people already have a habit.</p>
+      </article>
+      <article class="job">
+        <div><h3>Emertxe</h3><p class="role">Marketing intern<br>Summer 2023</p></div>
+        <p>I was responsible for the Telegram marketing initiative: shaping the channel’s strategy and running activities to keep its members involved.</p>
+        <p class="took"><b>What I learned</b> The fundamentals, from colour psychology to content planning.</p>
+      </article>
+      <article class="job">
+        <div><h3>Scholastic</h3><p class="role">Intern, Book Fair</p></div>
+        <p>I promoted the Scholastic Book Fair, helping with its campaigns, coordination and the work on the day.</p>
+        <p class="took"><b>What I learned</b> An event is mostly logistics.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="question section on-dark" id="question">
+  <div class="wrap">
+    <div>
+      <h2>At 16, I asked Nithin Kamath how to build wealth.</h2>
+      <blockquote cite="https://odishatv.in/news/finance-investment/stock-market-is-tough-for-easy-money-zerodha-ceo-nithin-kamath-shares-valuable-investment-advice-245262">“I don’t think you can generate wealth quickly in the stock market.”</blockquote>
+      <div class="copy">
+        <p>That was the Zerodha founder’s answer at TechSparks 2024. He told me to keep investing, but not to let it distract me, and to treat my savings as capital for the business I wanted to start.</p>
+        <p>By 2026 I was selling khakhra. The clip of that exchange has been watched more than 2.5 million times.</p>
+        <p><a href="https://odishatv.in/news/finance-investment/stock-market-is-tough-for-easy-money-zerodha-ceo-nithin-kamath-shares-valuable-investment-advice-245262">Read OTV’s report on the exchange</a></p>
+      </div>
+    </div>
+    <a class="clip" href="https://www.youtube.com/watch?v=TaL91wjXVU0"><img src="/assets/img/reel-445.webp" srcset="/assets/img/reel-445.webp 445w" sizes="(max-width:760px) 320px, 33vw" width="445" height="575" alt="Still from the video: Nithin Kamath on stage above, Tanmay asking his question below" loading=lazy decoding=async><span>Watch the clip</span></a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>School was the test market</h2>
+    <div class="trials">
+      <article class="win">
+        <img src="/assets/img/prize-379.webp" srcset="/assets/img/prize-379.webp 379w" sizes="(max-width:760px) 256px, 22vw" width="379" height="618" alt="A younger Tanmay on stage holding a certificate" loading=lazy decoding=async>
+        <div><h3>Won a Shark Tank</h3><p>First prize at DPS South’s interschool competition, against 11 other teams. The rounds ran from a quiz to a PR round, so a good idea alone wasn’t enough.</p><p class="when">2022</p></div>
+      </article>
+      <article class="host">
+        <h3>Organised our school’s first</h3><p>DPS North had never hosted a Shark Tank, so I proposed one. The principal put it into Impressions, the school fest, and I led it from idea to event day.</p><p class="when">2023</p>
+      </article>
+      <article class="binge">
+        <h3>Sold ₹50,000 in a day</h3><p>Binge Healthy was a one-day stall in support of projects by NIOS children. I co-led it, from the supplies and the marketing to the selling.</p><p class="when">2023</p>
+      </article>
+      <article class="furn">
+        <h3>Furn-Tech</h3><p>A business plan for furniture shopping in augmented reality: see the sofa in your room before you buy it. We built it over two months in Tinkerpreneur, a Government of India programme.</p><p class="when">2022</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="life section">
+  <div class="wrap life-grid">
+    <div class="schools">
+      <h2>What I’m studying</h2>
+      <ul>
+        <li><h3>IIM Bangalore</h3><span class="when">2026 to 2029</span><p>BBA in Digital Business and Entrepreneurship</p></li>
+        <li><h3>Mesa School of Business</h3><span class="when">2026 to 2030</span><p>Business Management. The Dikra pitch photos on this site were taken here.</p></li>
+        <li><h3>Delhi Public School, Bangalore North</h3><span class="when">2012 to 2026</span><p>Commerce, and a student member of the school’s innovation and entrepreneurship cell</p></li>
+      </ul>
+    </div>
+    <div class="off">
+      <h2>Off the clock</h2>
+      <div class="copy">
+        <p>I’m usually on a badminton court, designing something, or at a startup event asking founders too many questions. I follow consumer brands and markets closely, and I’d like to work with ambitious consumer companies.</p>
+      </div>
+      <div class="photos">
+        <figure><img src="/assets/img/ts-ananth-560.webp" srcset="/assets/img/ts-ananth-900.webp 900w, /assets/img/ts-ananth-560.webp 560w" sizes="(max-width:1000px) 45vw, 20vw" width="900" height="1600" alt="Tanmay in a blue checked blazer beside Ananth Narayanan" loading=lazy decoding=async><figcaption>With Ananth Narayanan of Mensa Brands at TechSparks</figcaption></figure>
+        <figure><img src="/assets/img/handover-600.webp" srcset="/assets/img/handover-900.webp 900w, /assets/img/handover-600.webp 600w" sizes="(max-width:1000px) 45vw, 20vw" width="900" height="1066" alt="Tanmay beside a man in glasses who is holding a can of Dikra" loading=lazy decoding=async><figcaption>A can of Dikra on its way out</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact section" id="contact">
+  <div class="wrap">
+    <h2>Building something people should buy? Write to me.</h2>
+    <a class="mail" href="mailto:tanmaytambiji@gmail.com">tanmaytambiji@gmail.com</a>
+    <div class="row">
+      <button type="button" id="copy" data-email="tanmaytambiji@gmail.com" aria-live="polite" hidden>Copy email address</button>
+      <a href="https://www.linkedin.com/in/tanmay-tambi" rel="me">LinkedIn</a>
+      <a href="https://github.com/tanmay-tambi" rel="me">GitHub</a>
+      <a href="https://www.instagram.com/dikra.snacks">Dikra on Instagram</a>
+      <a href="/assets/tanmay-tambi-resume.pdf" download>Download resume</a>
+    </div>
+    <footer class="foot"><p>© 2026 Tanmay Tambi, Bengaluru</p><p><a href="#top">Back to top</a></p></footer>
+  </div>
+</section>
+</main>
 </body>
 </html>
