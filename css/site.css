@@ -116,7 +116,7 @@ h2+.lead{margin-top:1.1rem;max-width:26em}
 
 /* early years */
 .before{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(2rem,6vw,6.5rem);margin-top:clamp(2rem,4vw,3.5rem);align-items:start}
-.before figure{position:sticky;top:2rem}
+.before figure.reveal{position:sticky;top:2rem}
 .early li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:.3rem 1.5rem;padding-bottom:clamp(1.75rem,2.6vw,2.4rem)}
 .early li>div{max-width:38em}
 .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2rem,3.4vw,3rem) clamp(1.5rem,4vw,4rem);margin-top:clamp(2rem,4vw,3.5rem)}
@@ -199,7 +199,7 @@ figure img{width:100%}
   .hero .wrap{min-height:0;padding-top:0;margin-top:-3.5rem}
   .points li,.routes a{grid-template-columns:minmax(0,1fr)}
   .early li{grid-template-columns:minmax(0,1fr)}.early .year{font-size:1rem;letter-spacing:0}
-  .before figure{position:static}
+  .before figure.reveal{position:relative;top:0}
   .before,.dikra,.rows>*,.ask,.study,.case-hero .wrap,.spec div,.lessons li{grid-template-columns:minmax(0,1fr)}
   .before figure{max-width:20rem}
   .case-hero .wrap{padding-top:0!important}
@@ -226,7 +226,7 @@ figure img{width:100%}
   .js .cans.seen img{transform:none}
   .js .cans.done img{transition:transform .3s var(--out)}
   .js .cans.done li:hover img{transform:translateY(-1rem)}
-  .js .reveal{position:relative}
+  .js .reveal:not(.before *){position:relative}
   .js .reveal::after{content:"";position:absolute;inset:-1px;background:var(--bg,#fff);transform-origin:50% 100%;transition:transform .8s var(--out);pointer-events:none}
   .js .reveal.seen::after{transform:scaleY(0)}
 }
