@@ -1,6 +1,6 @@
 # tanmaytambi.in
 
-Personal site of Tanmay Tambi. Plain HTML, CSS and a little JavaScript: no build step, no dependencies. GitHub Pages serves the `main` branch as is, so a change goes live a minute or two after you commit it.
+Personal site of Tanmay Tambi, designed as a product on a shelf. GitHub Pages serves the `main` branch as is, so a change goes live a minute or two after you commit it.
 
 ## Where things are
 
@@ -8,23 +8,35 @@ Personal site of Tanmay Tambi. Plain HTML, CSS and a little JavaScript: no build
 |---|---|
 | Homepage text | `index.html` |
 | Dikra case study | `dikra/index.html` |
-| Colours, type sizes, spacing | the variables at the top of `css/site.css` |
-| Menu, can animation, flavour picker | `js/site.js` |
+| Colours, type sizes, buttons | the variables at the top of `css/site.css` |
+| Homepage layout | `css/home.css` |
+| Menu, video, copy-email button | `js/site.js` |
+| 3D can and scroll animation | `src/home.js`, then rebuild (below) |
+| Can labels for the four flavours | `assets/3d/label-*.webp` (2048 x 1222, front in the middle) |
 | Resume | replace `assets/tanmay-tambi-resume.pdf`, keeping the same file name |
-| Photos | `assets/img/` (WebP; the number in a file name is its width in pixels) |
-| Link preview images | `assets/img/share.jpg` and `share-dikra.jpg` (1200 × 630) |
 
 Do not delete `CNAME`: it connects the site to tanmaytambi.in.
 
-## Add a milestone to the story
+Text and photos need no build step. Only the 3D can does:
 
-Copy one `<li>` inside `<ol class="steps">` in `index.html`. The can draws one khakhra for each milestone. It has room for ten, so replace an older one, or reduce the `47` spacing in `js/site.js`.
-Update the "Ten things" heading if the count changes.
+    cd src
+    npm install
+    npm run build
+
+That writes `js/home.js`. Do not edit that file by hand.
+
+## Add a milestone
+
+Copy one `<li>` inside `.rail` in `index.html`. The timeline grows by itself.
+
+## People who see a still version
+
+Visitors who ask their device for less motion, or whose device is too slow for the 3D can, get the same content as a normal scrolling page.
 
 ## Preview on your computer
 
 Run `python3 -m http.server` in this folder and open http://localhost:8000.
 
-## Fonts
+## Credits
 
-Anek Latin and Anek Gujarati by Ek Type, under the SIL Open Font License.
+Anek Latin and Anek Gujarati by Ek Type (SIL Open Font License). three.js (MIT).
