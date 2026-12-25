@@ -1,9 +1,8 @@
-// Small, dependency-free behaviours. Every part of the site still reads fine without this file.
+// Small, dependency-free behaviours. The site reads fine without this file.
 const $ = (s, el = document) => el.querySelector(s);
-const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-document.documentElement.classList.remove('no-js');
+document.documentElement.classList.replace('no-js', 'js');
 
-/* Mobile menu ------------------------------------------------------ */
+/* Mobile menu */
 const menu = $('.menu'), nav = $('#nav');
 if (menu) {
   const set = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); menu.textContent = open ? 'Close' : 'Menu'; };
@@ -12,18 +11,15 @@ if (menu) {
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); menu.focus(); } });
 }
 
-/* Headings rise into place, word by word (the homepage does this in home.js) */
-if (!$('.home') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('seen'), io.unobserve(e.target))), { rootMargin: '0px 0px -12%' });
-  $$('main h1, main h2').forEach(h => {
-    const words = h.textContent.trim().split(/\s+/);
-    h.setAttribute('aria-label', h.textContent.trim());
-    h.innerHTML = words.map((w, i) => `<span class="mask" aria-hidden="true"><b style="--i:${i}">${w}</b></span>`).join(' ');
-    io.observe(h);
-  });
-}
+/* Photos uncover and the cans stand up once, the first time they come into view */
+const show = new IntersectionObserver(items => items.forEach(({ isIntersecting, target }) => {
+  if (!isIntersecting) return;
+  show.unobserve(target); target.classList.add('seen');
+  if (target.matches('.cans')) setTimeout(() => target.classList.add('done'), 1200);
+}), { threshold: .12 });
+document.querySelectorAll('.reveal, .cans').forEach(el => show.observe(el));
 
-/* Load YouTube only when someone asks to watch ------------------------ */
+/* Load YouTube only when someone asks to watch */
 const clip = $('.clip');
 if (clip) clip.addEventListener('click', e => {
   e.preventDefault();
@@ -32,7 +28,7 @@ if (clip) clip.addEventListener('click', e => {
   clip.replaceWith(box); $('iframe', box).focus();
 });
 
-/* Copy the email address --------------------------------------------- */
+/* Copy the email address */
 const copy = $('#copy');
 if (copy && navigator.clipboard) {
   copy.hidden = false;

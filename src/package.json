@@ -1,1 +1,0 @@
-{"name":"tanmaytambi-3d","private":true,"scripts":{"build":"esbuild home.js --bundle --minify --format=esm --outfile=../js/home.js"},"dependencies":{"three":"^0.170.0"},"devDependencies":{"esbuild":"^0.24.0"}}
