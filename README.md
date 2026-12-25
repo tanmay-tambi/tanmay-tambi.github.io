@@ -15,7 +15,7 @@ Personal site of Tanmay Tambi. Plain HTML, CSS and a little JavaScript: no build
 
 - **Add a sale:** copy one `<li>` inside `<ol class="ledger">` in `index.html`.
 - **Add a job:** copy one `<article>` under "Work experience".
-- **After changing the CSS or JavaScript:** raise the number in `?v=7` in the three HTML files, so returning visitors get the new version.
+- **After changing the CSS or JavaScript:** raise the number in `?v=8` in the three HTML files, so returning visitors get the new version.
 - **Do not delete `CNAME`:** it connects the site to tanmaytambi.in.
 
 Keep it light. The page is about half a megabyte and scrolls smoothly on laptops without graphics acceleration. Avoid adding effects that run while people scroll.
