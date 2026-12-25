@@ -86,7 +86,7 @@ figcaption{margin-top:.7rem;font-size:1rem;line-height:1.35;color:var(--soft)}
 
 /* sales ledger */
 .ledger{margin-top:clamp(2rem,4vw,3.5rem);border-bottom:1.5px solid var(--ink)}
-.ledger li{display:grid;grid-template-columns:4.5rem minmax(0,3fr) minmax(0,7fr) minmax(0,2fr);gap:.3rem clamp(1rem,3vw,3rem);align-items:baseline;border-top:1.5px solid var(--ink);padding:clamp(1.1rem,1.9vw,1.8rem) 0 clamp(.9rem,1.6vw,1.5rem)}
+.ledger li{display:grid;grid-template-columns:5.5rem minmax(0,3.4fr) minmax(0,6.6fr) minmax(0,2fr);gap:.3rem clamp(1rem,3vw,3rem);align-items:baseline;border-top:1.5px solid var(--ink);padding:clamp(1.1rem,1.9vw,1.8rem) 0 clamp(.9rem,1.6vw,1.5rem)}
 .ledger b{font-weight:600;font-size:clamp(1.3rem,1.15rem + .5vw,1.65rem);line-height:1.15;letter-spacing:-.02em}
 .ledger .amount{text-align:right;white-space:nowrap}
 
