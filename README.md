@@ -9,11 +9,13 @@ Personal site of Tanmay Tambi. Plain HTML, CSS and a little JavaScript: no build
 | Colours | the variables at the top of `css/site.css` |
 | Menu, photo reveal, video, copy-email button | `js/site.js` |
 | Resume | replace `assets/tanmay-tambi-resume.pdf`, keeping the same file name |
-| Photos | `assets/img/` (WebP; the number in a file name is its width in pixels) |
+| Titles, descriptions and structured data | the `<head>` of each page; keep them true to what the page says |
+| Page dates for search engines | `lastmod` in `sitemap.xml` and `dateModified` in the page `<head>` |
+| Photos | `assets/img/` (WebP, named for what they show; the number in a file name is its width in pixels) |
 
 - **Add a sale:** copy one `<li>` inside `<ol class="ledger">` in `index.html`.
 - **Add a job:** copy one `<article>` under "Where I've worked".
-- **After changing the CSS or JavaScript:** raise the number in `?v=6` in the three HTML files, so returning visitors get the new version.
+- **After changing the CSS or JavaScript:** raise the number in `?v=7` in the three HTML files, so returning visitors get the new version.
 - **Do not delete `CNAME`:** it connects the site to tanmaytambi.in.
 
 Keep it light. The page is about half a megabyte and scrolls smoothly on laptops without graphics acceleration. Avoid adding effects that run while people scroll.

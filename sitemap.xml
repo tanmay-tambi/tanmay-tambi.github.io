@@ -1,5 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tanmaytambi.in/</loc></url>
-  <url><loc>https://tanmaytambi.in/dikra/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://tanmaytambi.in/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/tanmay-tambi-1100.webp</image:loc></image:image>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/tanmay-tambi-presenting-dikra-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/tanmay-tambi-dikra-stall-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/dikra-khakhra-cheese-525.webp</image:loc></image:image>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/dikra-khakhra-peri-peri-475.webp</image:loc></image:image>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/dikra-khakhra-kasturi-methi-457.webp</image:loc></image:image>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/dikra-khakhra-thai-chilli-460.webp</image:loc></image:image>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/tanmay-tambi-nithin-kamath-techsparks-445.webp</image:loc></image:image>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/tanmay-tambi-ananth-narayanan-techsparks.webp</image:loc></image:image>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/tanmay-tambi-techsparks-bengaluru.webp</image:loc></image:image>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/tanmay-tambi-techsparks-hall.webp</image:loc></image:image>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/tanmay-tambi-on-stage-2022.webp</image:loc></image:image>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/tanmay-tambi-mesa-school-of-business-2000.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tanmaytambi.in/dikra/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/dikra-khakhra-kasturi-methi-457.webp</image:loc></image:image>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/dikra-khakhra-peri-peri-475.webp</image:loc></image:image>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/dikra-khakhra-cheese-525.webp</image:loc></image:image>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/dikra-khakhra-thai-chilli-460.webp</image:loc></image:image>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/tanmay-tambi-pitching-dikra-khakhra-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/maja-ma-khakhra-590.webp</image:loc></image:image>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/tanmay-tambi-dikra-stall-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://tanmaytambi.in/assets/img/tanmay-tambi-dikra-pitch-mesa-1800.webp</image:loc></image:image>
+  </url>
 </urlset>
