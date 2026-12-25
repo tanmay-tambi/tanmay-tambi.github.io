@@ -14,7 +14,7 @@ Personal site of Tanmay Tambi. Plain HTML, CSS and a little JavaScript: no build
 | Photos | `assets/img/` (WebP, named for what they show; the number in a file name is its width in pixels) |
 
 - **Add a sale:** copy one `<li>` inside `<ol class="ledger">` in `index.html`.
-- **Add a job:** copy one `<article>` under "Where I've worked".
+- **Add a job:** copy one `<article>` under "Work experience".
 - **After changing the CSS or JavaScript:** raise the number in `?v=7` in the three HTML files, so returning visitors get the new version.
 - **Do not delete `CNAME`:** it connects the site to tanmaytambi.in.
 
