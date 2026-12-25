@@ -85,16 +85,51 @@ async function build() {
   const geo = new CylinderGeometry(.17, .17, .012, 48, 1), q = geo.attributes.position;
   for (let i = 0; i < q.count; i++) { const x = q.getX(i), z = q.getZ(i); q.setY(i, q.getY(i) + Math.sin(x * 16) * Math.cos(z * 13) * .007); } geo.computeVertexNormals();
   const face = new MeshStandardMaterial({ map: top, roughness: .85 });
-  coins = new InstancedMesh(geo, [new MeshStandardMaterial({ color: '#c07a2c', roughness: .9 }), face, face], small() ? 12 : 20); coins.frustumCulled = false; scene.add(coins);
-  let s = 5; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < coins.count; i++) { const a = i * 2.4 + rnd(); coinSeeds.push({ a, d: .35 + rnd() * 1.25, z: (rnd() - .35) * 1.8, up: .2 + rnd() * .75, r: rnd() * 6, w: 1.5 + rnd() * 3, s: .55 + rnd() * .55, delay: rnd() * .3 }); }
+  coins = new InstancedMesh(geo, [new MeshStandardMaterial({ color: '#c07a2c', roughness: .9 }), face, face], coinSeeds.length); coins.frustumCulled = false; scene.add(coins);
 
   const tex = t => { t.colorSpace = SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t; };
   labels.tanmay = tex(new CanvasTexture(await founderLabel())); body.material.map = labels.tanmay; body.material.needsUpdate = true;
   ['thai', 'cheese', 'periperi', 'methi'].forEach(n => new TextureLoader().load(`/assets/3d/label-${n}.webp`, t => { labels[n] = tex(t); renderer.initTexture(t); }));
   resize();
 }
-function resize() { const w = root.clientWidth, h = $('#stage').clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); keys(); }
+/* ------------------------------------------------ the same can without WebGL
+   Uses photographs of the 3D can taken from every angle (assets/3d/turn-*.webp), drawn on a flat canvas. */
+let flat = false, pen, shots = {}, crisp;
+const SHOT = { tanmay: [60, 10], other: [24, 6], w: 320, h: 592, unit: 560 };
+const picture = src => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
+async function buildFlat() {
+  flat = true; const old = $('#stage'), c = old.cloneNode(); old.replaceWith(c); pen = c.getContext('2d'); crisp = khakhra(260);
+  [shots.tanmay, shots.lid] = await Promise.all([picture('/assets/3d/turn-tanmay.webp'), picture('/assets/3d/lid.webp')]); labels.tanmay = 1;
+  ['thai', 'cheese', 'periperi', 'methi'].forEach(n => picture(`/assets/3d/turn-${n}.webp`).then(i => { shots[n] = i; labels[n] = 1; }));
+  resize();
+}
+let worn = 'tanmay';
+function paintFlat() {
+  const c = pen.canvas, w = c.width, h = c.height, k = S.s * h, X = w / 2 * (1 + S.x), Y = h / 2 * (1 - S.y - Math.sin(tick * 1.3) * .012), tilt = -S.rz;
+  pen.clearRect(0, 0, w, h);
+  const mx = X + Math.sin(tilt) * -.34 * -k, my = Y - Math.cos(tilt) * .34 * k, drawn = [];
+  if (S.burst > .02) coinSeeds.forEach((q, i) => {
+    const t = clamp((S.burst - q.delay) / (1 - q.delay), 0, 1); if (t < .02) return; const o = 1 - Math.pow(1 - t, 2), hw = w / h;
+    const f = 1 / (1 - q.z * o / 4.7), x = mx + ((Math.cos(q.a) < 0 && !small() ? .28 : 1) * Math.cos(q.a) * q.d * o * Math.min(1.25, hw) - S.rz * .6 * o) * h / 2 * f, y = my - (Math.sin(q.a) * q.d * .75 * o + q.up * Math.sin(t * 3.14) * .5) * h / 2 * f;
+    drawn.push([q.z, () => { pen.save(); pen.translate(x, y); pen.rotate(q.r + t * q.w + tick * .15); pen.scale(1, .3 + .7 * Math.abs(Math.cos(q.r + t * q.w * 2 + tick * .25))); const d = .34 * q.s * Math.min(1, t * 5) * S.s * 1.9 * h / 2 * f * 1.0; pen.fillStyle = '#a9601f'; pen.beginPath(); pen.ellipse(0, d * .045, d / 2, d / 2, 0, 0, 7); pen.fill(); pen.drawImage(crisp, -d / 2, -d / 2, d, d); pen.restore(); }]);
+  });
+  drawn.filter(d => d[0] < 0).forEach(d => d[1]());
+  const img = shots[worn], [n, cols] = worn === 'tanmay' ? SHOT.tanmay : SHOT.other, a = S.ry + spin + dragSpin, f = ((Math.round(a / 6.2832 * n) % n) + n) % n, z = k / SHOT.unit;
+  pen.save(); pen.translate(X, Y); pen.rotate(tilt); pen.scale(z, z);
+  pen.drawImage(img, f % cols * SHOT.w, Math.floor(f / cols) * SHOT.h, SHOT.w, SHOT.h, -SHOT.w / 2, -SHOT.h / 2, SHOT.w, SHOT.h);
+  pen.save(); pen.translate(S.lid * .22 * SHOT.unit, -(.418 + S.lid * .42 + Math.sin(S.lid * 3.14) * .1) * SHOT.unit); pen.rotate(S.lid * 1.1); pen.drawImage(shots.lid, -SHOT.w / 2, -60); pen.restore(); pen.restore();
+  drawn.filter(d => d[0] >= 0).forEach(d => d[1]());
+}
+function seedCoins() { let s = 5; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, n = small() ? 12 : 20; for (let i = 0; i < n; i++) { const a = i * 2.4 + rnd(); coinSeeds.push({ a, d: .35 + rnd() * 1.25, z: (rnd() - .35) * 1.8, up: .2 + rnd() * .75, r: rnd() * 6, w: 1.5 + rnd() * 3, s: .55 + rnd() * .55, delay: rnd() * .3 }); } }
+
+function resize() {
+  if (flat) { const c = pen.canvas, d = Math.min(devicePixelRatio, 1.25); c.width = root.clientWidth * d; c.height = c.clientHeight * d; pen.imageSmoothingQuality = 'medium'; return keys(); }
+  const w = root.clientWidth, h = $('#stage').clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); keys(); }
+
+if (params.has('poster')) window.shoot = (name, angle, part) => {
+  body.material.map = labels[name]; body.material.needsUpdate = true; coins.visible = false; can.position.set(0, 0, 0); can.scale.setScalar(1.6); can.rotation.set(.1, 0, 0); spinner.rotation.y = angle; lid.position.set(0, part === 'lid' ? 0 : .4, 0); lid.rotation.set(0, 0, 0);
+  spinner.children.forEach(c => c.visible = (c === lid) === (part === 'lid')); renderer.render(scene, camera); const u = renderer.domElement.toDataURL('image/png'); spinner.children.forEach(c => c.visible = true); return u;
+};
 
 /* ------------------------------------------------ choreography
    Each key says where the can should be when a section's anchor reaches the top of the screen.
@@ -122,31 +157,28 @@ function target(y) {
   const a = track[i], b = track[i + 1], t = smoothstep(clamp((y - a.y0) / Math.max(1, b.y0 - a.y0), 0, 1), 0, 1), o = {};
   for (const k of props) o[k] = lerp(a[k], b[k], t); return o;
 }
-function wear(name) { if (name === current || !labels[name]) return; current = name; wantSpin += Math.PI * 2; setTimeout(() => { body.material.map = labels[current]; body.material.needsUpdate = true; }, 210); }
+function wear(name) { if (name === current || !labels[name]) return; current = name; wantSpin += Math.PI * 2; setTimeout(() => { worn = current; if (flat) return; body.material.map = labels[current]; body.material.needsUpdate = true; }, 210); }
 
-// On devices that can't keep up: first draw fewer pixels, then switch to the still version of the page
-let stopped = false, times = [], tries = 0;
+// If 3D is too slow here: first draw fewer pixels, then switch to the flat can.
+// Very long gaps mean the browser has paused a covered window, so they don't count.
+let times = [], tries = 0;
 function pace(ms) {
-  if (tries > 2 || params.has('keep') || params.has('poster') || document.hidden) return;
-  times.push(ms); if (times.length < 30) return;
-  const mid = times.sort((a, b) => a - b)[15]; times = []; tries++;
-  if (mid < 60) return;
-  if (tries === 1) { renderer.setPixelRatio(1); resize(); } else if (scrollY < innerHeight) still();
+  if (flat || tries > 2 || ms > 700 || params.has('keep') || params.has('poster')) return;
+  times.push(ms); if (times.length < 24) return;
+  const mid = times.sort((a, b) => a - b)[12]; times = []; tries++;
+  if (mid < 45) return;
+  if (tries === 1) { renderer.setPixelRatio(1); resize(); } else { tries = 9; const r = renderer; buildFlat().then(() => r.dispose()); }
 }
-function still() {
-  stopped = true; root.classList.remove('motion', 'can-ready'); long.style.height = rail.style.transform = ''; beats.forEach(b => b.inert = false);
-  jobs.forEach(j => j.firstElementChild.style.transform = ''); renderer.dispose(); $('#stage').remove();
-}
-let last = performance.now(), tick = 0;
+let last = performance.now(), tick = 0, asleep = false;
 function frame(now) {
-  if (stopped) return;
   requestAnimationFrame(frame); if (tick > .8) pace(now - last);
   const dt = Math.min(.3, (now - last) / 1000); last = now; tick += dt;
   update(dt);
   const T = target(scrollY); if (S.y !== undefined && Math.abs(T.y - S.y) > 1.7) for (const k of props) S[k] = T[k]; for (const k of props) S[k] = S[k] === undefined ? T[k] : damp(S[k], T[k], 7, dt);
   intro = Math.min(1, intro + dt / 1.5); const e = 1 - Math.pow(1 - intro, 4);
-  if (Math.abs(S.y) > 1.75) { if (!renderer.hidden) { renderer.clear(); renderer.hidden = true; } return; } renderer.hidden = false;
+  if (Math.abs(S.y) > 1.75) { if (!asleep) { asleep = true; flat ? pen.clearRect(0, 0, 9999, 9999) : renderer.clear(); } return; } asleep = false;
   spin = damp(spin, wantSpin, 6, dt); if (!dragging) dragSpin = damp(dragSpin, Math.round(dragSpin / 6.283) * 6.283, 1.6, dt);
+  if (flat) { if (shots.tanmay && shots.lid) paintFlat(); return; }
   const hw = HV * camera.aspect;
   can.position.set(S.x * hw, S.y * HV + Math.sin(tick * 1.3) * .012 + (1 - e) * 1.9, 0); can.scale.setScalar(S.s * 2 * HV); can.rotation.set(S.rx + pointer.y * .07, 0, S.rz + (1 - e) * .5);
   spinner.rotation.y = S.ry + spin + dragSpin + pointer.x * .22 - (1 - e) * 7;
@@ -154,7 +186,7 @@ function frame(now) {
   const mouth = new Vector3(0, .34, 0).applyEuler(can.rotation).multiplyScalar(can.scale.y).add(can.position);
   coinSeeds.forEach((c, i) => {
     const t = clamp((S.burst - c.delay) / (1 - c.delay), 0, 1), o = 1 - Math.pow(1 - t, 2);
-    dummy.position.set(mouth.x + (Math.cos(c.a) < 0 && !small() ? .42 : 1) * Math.cos(c.a) * c.d * o * Math.min(1.25, hw) + can.rotation.z * -.6 * o, mouth.y + Math.sin(c.a) * c.d * .75 * o + c.up * Math.sin(t * 3.14) * .5, c.z * o);
+    dummy.position.set(mouth.x + (Math.cos(c.a) < 0 && !small() ? .28 : 1) * Math.cos(c.a) * c.d * o * Math.min(1.25, hw) + can.rotation.z * -.6 * o, mouth.y + Math.sin(c.a) * c.d * .75 * o + c.up * Math.sin(t * 3.14) * .5, c.z * o);
     dummy.rotation.set(c.r + t * c.w * 2 + tick * .25, c.r, t * c.w + tick * .15); const s = t <= .02 ? 0 : c.s * Math.min(1, t * 5) * S.s * 1.9; dummy.scale.setScalar(s); dummy.updateMatrix(); coins.setMatrixAt(i, dummy.matrix);
   });
   coins.visible = S.burst > .02; coins.instanceMatrix.needsUpdate = true;
@@ -205,14 +237,15 @@ function drags() {
 async function start() {
   if (roller) { const k = khakhra(400); k.setAttribute('aria-hidden', 'true'); roller.append(k); }
   if (calm) return;                                   // people who prefer less motion get the still version
-  try { const t = document.createElement('canvas'); if (!(t.getContext('webgl2'))) return; } catch { return; }
+  let gl = false; try { gl = !params.has('flat') && !!document.createElement('canvas').getContext('webgl2'); } catch {}
   root.classList.add('motion'); split(); countUp(); drags();
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('seen'), io.unobserve(e.target))), { rootMargin: '0px 0px -14%' }); $$('[data-rise],[data-seen]').forEach(e => io.observe(e));
   const size = () => { long.style.height = rail.scrollWidth - root.clientWidth + innerHeight + 'px'; letters.forEach(l => l.box = null); };
   size();
-  try { await build(); } catch (err) { console.warn('3D can unavailable', err); root.classList.add('no-can'); track = []; const loop = n => { requestAnimationFrame(loop); update(Math.min(.05, (n - last) / 1000)); last = n; }; requestAnimationFrame(loop); return; }
+  seedCoins();
+  try { gl ? await build().catch(e => { console.warn(e); return buildFlat(); }) : await buildFlat(); } catch (err) { console.warn('3D can unavailable', err); root.classList.add('no-can'); track = []; const loop = n => { requestAnimationFrame(loop); update(Math.min(.05, (n - last) / 1000)); last = n; }; requestAnimationFrame(loop); return; }
   root.classList.add('can-ready');
-  let w = innerWidth; addEventListener('resize', () => { if (stopped) return; if (small() && innerWidth === w) return; w = innerWidth; size(); resize(); }); new ResizeObserver(() => !stopped && track.length && keys()).observe(document.body); addEventListener('load', () => { if (!stopped) { size(); keys(); } });
+  let w = innerWidth; addEventListener('resize', () => { if (small() && innerWidth === w) return; w = innerWidth; size(); resize(); }); new ResizeObserver(() => track.length && keys()).observe(document.body); addEventListener('load', () => { size(); keys(); });
   last = performance.now(); requestAnimationFrame(frame);
 }
 document.fonts.ready.then(start);

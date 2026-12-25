@@ -37,7 +37,7 @@ html:not(.can-ready) .grab,html:not(.can-ready) .hint{display:none}
 .home .hero .btn{background:#fff;color:var(--maroon)}
 .home .hero .btn.line{background:none;color:#fff}
 .home .hero .btn:hover{background:var(--marigold);color:var(--maroon);box-shadow:none}
-.hint{position:absolute;z-index:2;right:var(--gutter);bottom:clamp(1.5rem,4.5svh,3rem);writing-mode:vertical-rl;font-weight:500}
+.hint{position:absolute;z-index:2;right:var(--gutter);top:calc(100svh - 13.5rem);writing-mode:vertical-rl;font-weight:500}
 
 /* opening paragraph */
 .opening{background:var(--maroon);padding:clamp(7rem,24vh,15rem) var(--gutter)}

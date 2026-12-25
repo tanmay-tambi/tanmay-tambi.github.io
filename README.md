@@ -29,9 +29,13 @@ That writes `js/home.js`. Do not edit that file by hand.
 
 Copy one `<li>` inside `.rail` in `index.html`. The timeline grows by itself.
 
-## People who see a still version
+## How it copes with different devices
 
-Visitors who ask their device for less motion, or whose device is too slow for the 3D can, get the same content as a normal scrolling page.
+- Normal browsers get the live 3D can.
+- Browsers without 3D support, or too slow for it, get the same show drawn from `assets/3d/turn-*.webp`, photos of the can from every angle. If you change a can label, those photos need to be taken again.
+- Visitors who ask their device for less motion get the same content as a normal scrolling page.
+
+Add `?flat` to the address to see the second version.
 
 ## Preview on your computer
 
