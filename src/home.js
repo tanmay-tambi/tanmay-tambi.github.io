@@ -89,7 +89,7 @@ async function build() {
 
   const tex = t => { t.colorSpace = SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t; };
   labels.tanmay = tex(new CanvasTexture(await founderLabel())); body.material.map = labels.tanmay; body.material.needsUpdate = true;
-  ['thai', 'cheese', 'periperi', 'methi'].forEach(n => new TextureLoader().load(`/assets/3d/label-${n}.webp`, t => { labels[n] = tex(t); renderer.initTexture(t); }));
+  ['thai', 'cheese', 'periperi', 'methi'].forEach(n => new TextureLoader().load(`/assets/3d/label-${n}.webp?v=4`, t => { labels[n] = tex(t); renderer.initTexture(t); }));
   resize();
 }
 /* ------------------------------------------------ the same can without WebGL
@@ -100,7 +100,7 @@ const picture = src => { const i = new Image(); i.src = src; return i.decode().t
 async function buildFlat() {
   flat = true; const old = $('#stage'), c = old.cloneNode(); old.replaceWith(c); pen = c.getContext('2d'); crisp = khakhra(260);
   [shots.tanmay, shots.lid] = await Promise.all([picture('/assets/3d/turn-tanmay.webp'), picture('/assets/3d/lid.webp')]); labels.tanmay = 1;
-  ['thai', 'cheese', 'periperi', 'methi'].forEach(n => picture(`/assets/3d/turn-${n}.webp`).then(i => { shots[n] = i; labels[n] = 1; }));
+  ['thai', 'cheese', 'periperi', 'methi'].forEach(n => picture(`/assets/3d/turn-${n}.webp?v=4`).then(i => { shots[n] = i; labels[n] = 1; }));
   resize();
 }
 let worn = 'tanmay';
@@ -117,7 +117,7 @@ function paintFlat() {
   const img = shots[worn], [n, cols] = worn === 'tanmay' ? SHOT.tanmay : SHOT.other, a = S.ry + spin + dragSpin, f = ((Math.round(a / 6.2832 * n) % n) + n) % n, z = k / SHOT.unit;
   pen.save(); pen.translate(X, Y); pen.rotate(tilt); pen.scale(z, z);
   pen.drawImage(img, f % cols * SHOT.w, Math.floor(f / cols) * SHOT.h, SHOT.w, SHOT.h, -SHOT.w / 2, -SHOT.h / 2, SHOT.w, SHOT.h);
-  pen.save(); pen.translate(S.lid * .22 * SHOT.unit, -(.418 + S.lid * .42 + Math.sin(S.lid * 3.14) * .1) * SHOT.unit); pen.rotate(S.lid * 1.1); pen.drawImage(shots.lid, -SHOT.w / 2, -60); pen.restore(); pen.restore();
+  pen.save(); pen.translate(S.lid * .22 * SHOT.unit, -(.43 + S.lid * .42 + Math.sin(S.lid * 3.14) * .1) * SHOT.unit); pen.rotate(S.lid * 1.1); pen.drawImage(shots.lid, -SHOT.w / 2, -60); pen.restore(); pen.restore();
   drawn.filter(d => d[0] >= 0).forEach(d => d[1]());
 }
 function seedCoins() { let s = 5; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, n = small() ? 12 : 20; for (let i = 0; i < n; i++) { const a = i * 2.4 + rnd(); coinSeeds.push({ a, d: .35 + rnd() * 1.25, z: (rnd() - .35) * 1.8, up: .2 + rnd() * .75, r: rnd() * 6, w: 1.5 + rnd() * 3, s: .55 + rnd() * .55, delay: rnd() * .3 }); } }
